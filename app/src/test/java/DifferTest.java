@@ -50,6 +50,81 @@ public class DifferTest {
           Property 'setting2' was updated. From 200 to 300
           Property 'setting3' was updated. From true to 'none'""";
 
+  private static final String JSON_EXPECTED =
+      """
+              [ {
+                "key" : "chars1",
+                "type" : "unchanged",
+                "value" : [ "a", "b", "c" ]
+              }, {
+                "key" : "chars2",
+                "type" : "changed",
+                "oldValue" : [ "d", "e", "f" ],
+                "newValue" : false
+              }, {
+                "key" : "checked",
+                "type" : "changed",
+                "oldValue" : false,
+                "newValue" : true
+              }, {
+                "key" : "default",
+                "type" : "changed",
+                "oldValue" : null,
+                "newValue" : [ "value1", "value2" ]
+              }, {
+                "key" : "id",
+                "type" : "changed",
+                "oldValue" : 45,
+                "newValue" : null
+              }, {
+                "key" : "key1",
+                "type" : "removed",
+                "value" : "value1"
+              }, {
+                "key" : "key2",
+                "type" : "added",
+                "value" : "value2"
+              }, {
+                "key" : "numbers1",
+                "type" : "unchanged",
+                "value" : [ 1, 2, 3, 4 ]
+              }, {
+                "key" : "numbers2",
+                "type" : "changed",
+                "oldValue" : [ 2, 3, 4, 5 ],
+                "newValue" : [ 22, 33, 44, 55 ]
+              }, {
+                "key" : "numbers3",
+                "type" : "removed",
+                "value" : [ 3, 4, 5 ]
+              }, {
+                "key" : "numbers4",
+                "type" : "added",
+                "value" : [ 4, 5, 6 ]
+              }, {
+                "key" : "obj1",
+                "type" : "added",
+                "value" : {
+                  "nestedKey" : "value",
+                  "isNested" : true
+                }
+              }, {
+                "key" : "setting1",
+                "type" : "changed",
+                "oldValue" : "Some value",
+                "newValue" : "Another value"
+              }, {
+                "key" : "setting2",
+                "type" : "changed",
+                "oldValue" : 200,
+                "newValue" : 300
+              }, {
+                "key" : "setting3",
+                "type" : "changed",
+                "oldValue" : true,
+                "newValue" : "none"
+              } ]""";
+
   @Test
   void testStylishJson() throws Exception {
     String actual =
@@ -91,5 +166,19 @@ public class DifferTest {
         () ->
             Differ.generate(
                 "src/test/resources/file1.json", "src/test/resources/file2.json", "xml"));
+  }
+
+  @Test
+  void testJsonJson() throws Exception {
+    String actual =
+        Differ.generate("src/test/resources/file1.json", "src/test/resources/file2.json", "json");
+    assertEquals(JSON_EXPECTED, actual);
+  }
+
+  @Test
+  void testJsonYaml() throws Exception {
+    String actual =
+        Differ.generate("src/test/resources/file1.yml", "src/test/resources/file2.yml", "json");
+    assertEquals(JSON_EXPECTED, actual);
   }
 }
