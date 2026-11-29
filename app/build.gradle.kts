@@ -1,5 +1,4 @@
 plugins {
-    id("java")
     id("io.github.ben-manes.versions") version "0.66.0"
     id("com.diffplug.spotless") version "7.0.2"
     id("jacoco")
