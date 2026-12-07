@@ -22,8 +22,29 @@ cd java-project-71
 
 ## Использование
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
+Сборка проекта
+./gradlew build
+Запуск через Gradle
+Аргументы передаются после --:
 
+# С форматированием stylish (по умолчанию)
+./gradlew run -- args="file1.json file2.json"
+
+# Явный формат stylish
+./gradlew run -- args="file1.json file2.json -f stylish"
+
+# Plain-формат
+./gradlew run -- args="file1.yml file2.yml -f plain"
+
+# JSON-формат
+./gradlew run -- args="file1.json file2.json -f json"
+
+## Asciinema
+https://asciinema.org/a/5wn4O6opOqKd6bLX - JSON parse
+https://asciinema.org/a/GArTkKCIm9MX8mG5 - YML parse
+https://asciinema.org/a/hKrfLYXEzr0IhAWf - Stylish
+https://asciinema.org/a/Igwhyw3AKz5B0jfc - Plain format
+https://asciinema.org/a/kJAHNJ8cIECxrhCJ - JSON format
 ---
 
 <details>
@@ -37,9 +58,4 @@ cd java-project-71
 
 [Хекслет](https://ru.hexlet.io/) — школа программирования: авторские программы обучения с практикой, поддержкой наставников и реальными проектами, которые остаются в резюме. Этот репозиторий — один из таких проектов.
 
-## Asciinema
-https://asciinema.org/a/5wn4O6opOqKd6bLX - JSON parse
-https://asciinema.org/a/GArTkKCIm9MX8mG5 - YML parse
-https://asciinema.org/a/hKrfLYXEzr0IhAWf - Stylish
-https://asciinema.org/a/Igwhyw3AKz5B0jfc - Plain format
-https://asciinema.org/a/kJAHNJ8cIECxrhCJ - JSON format
+

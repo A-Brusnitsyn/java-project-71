@@ -9,32 +9,26 @@ public class Plain {
     List<String> lines = new ArrayList<>();
 
     for (String key : diff.getKeys()) {
-      Object oldValue = diff.getOldValue(key);
-      Object newValue = diff.getNewValue(key);
-
-      if (!diff.inFirst(key)) {
-        lines.add("Property '" + key + "' was added with value: " + value(newValue));
-      } else if (!diff.inSecond(key)) {
-        lines.add("Property '" + key + "' was removed");
-      } else if (changed(oldValue, newValue)) {
-        lines.add(
-            "Property '"
-                + key
-                + "' was updated. From "
-                + value(oldValue)
-                + " to "
-                + value(newValue));
+      switch (diff.getType(key)) {
+        case ADDED ->
+            lines.add(
+                "Property '" + key + "' was added with value: " + value(diff.getNewValue(key)));
+        case REMOVED -> lines.add("Property '" + key + "' was removed");
+        case CHANGED ->
+            lines.add(
+                "Property '"
+                    + key
+                    + "' was updated. From "
+                    + value(diff.getOldValue(key))
+                    + " to "
+                    + value(diff.getNewValue(key)));
+        case UNCHANGED -> {
+          // unchanged properties are not shown in the plain format
+        }
       }
     }
 
     return String.join("\n", lines);
-  }
-
-  private boolean changed(Object oldValue, Object newValue) {
-    if (oldValue == null) {
-      return newValue != null;
-    }
-    return !oldValue.equals(newValue);
   }
 
   private String value(Object value) {

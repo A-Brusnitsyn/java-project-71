@@ -14,17 +14,19 @@ public class Differ {
 
   public static String generate(String filepath1, String filepath2, String format)
       throws IOException {
-    return Formatter.format(diff(filepath1, filepath2), format);
-  }
-
-  public static Diff diff(String filepath1, String filepath2) throws IOException {
     Path path1 = Path.of(filepath1);
     Path path2 = Path.of(filepath2);
+    String dataFormat1 = getFormat(path1);
+    String dataFormat2 = getFormat(path2);
+    String content1 = Files.readString(path1);
+    String content2 = Files.readString(path2);
 
-    Map<String, Object> data1 = Parser.parse(Files.readString(path1), getFormat(path1));
-    Map<String, Object> data2 = Parser.parse(Files.readString(path2), getFormat(path2));
+    Map<String, Object> data1 = Parser.parse(content1, dataFormat1);
+    Map<String, Object> data2 = Parser.parse(content2, dataFormat2);
 
-    return Diff.of(data1, data2);
+    Diff diff = Diff.of(data1, data2);
+
+    return Formatter.format(diff, format);
   }
 
   private static String getFormat(Path path) {

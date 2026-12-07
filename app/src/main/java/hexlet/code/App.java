@@ -1,8 +1,5 @@
 package hexlet.code;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.util.List;
 import java.util.concurrent.Callable;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
@@ -19,10 +16,10 @@ import picocli.CommandLine.Parameters;
 public class App implements Callable<Integer> {
 
   @Parameters(index = "0", paramLabel = "filepath1", description = "path to first file")
-  private Path filepath1;
+  private String filepath1;
 
   @Parameters(index = "1", paramLabel = "filepath2", description = "path to second file")
-  private Path filepath2;
+  private String filepath2;
 
   @Option(
       names = {"-f", "--format"},
@@ -34,25 +31,8 @@ public class App implements Callable<Integer> {
 
   @Override
   public Integer call() throws Exception {
-    Path first = filepath1.toAbsolutePath().normalize();
-    Path second = filepath2.toAbsolutePath().normalize();
 
-    for (Path p : List.of(first, second)) {
-      if (!Files.isRegularFile(p)) {
-        System.err.println("Файл не найден: " + p);
-        return ExitCode.USAGE;
-      }
-    }
-
-    String diff;
-    try {
-      diff = Differ.generate(first.toString(), second.toString(), format);
-    } catch (IllegalArgumentException e) {
-      System.err.println(e.getMessage());
-      return ExitCode.USAGE;
-    }
-    System.out.println(diff);
-
+    System.out.println(Differ.generate(filepath1, filepath2, format));
     return ExitCode.OK;
   }
 
