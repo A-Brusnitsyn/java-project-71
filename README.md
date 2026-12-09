@@ -1,5 +1,6 @@
 # Вычислитель отличий (Java)
 
+[![CI](https://github.com/A-Brusnitsyn/java-project-71/actions/workflows/build.yml/badge.svg)](https://github.com/A-Brusnitsyn/java-project-71/actions/workflows/build.yml)
 [![hexlet-check](https://github.com/A-Brusnitsyn/java-project-71/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/A-Brusnitsyn/java-project-71/actions)
 
 Консольная утилита, которая сравнивает два файла JSON или YAML по ключам первого уровня и выводит разницу в трёх форматах. Вы разбираете аргументы командной строки через picocli, читаете оба формата через Jackson и выносите каждый формат вывода в свой класс. Тесты на JUnit вы пишете сами, а сборка в GitHub Actions проверяет стиль и порог покрытия.
@@ -23,21 +24,25 @@ cd java-project-71
 ## Использование
 
 Сборка проекта
+```bash
 ./gradlew build
+```
 Запуск через Gradle
 Аргументы передаются после --:
 
+```bash
 # С форматированием stylish (по умолчанию)
-./gradlew run -- args="file1.json file2.json"
+./gradlew run --args="file1.json file2.json"
 
 # Явный формат stylish
-./gradlew run -- args="file1.json file2.json -f stylish"
+./gradlew run --args="file1.json file2.json -f stylish"
 
 # Plain-формат
-./gradlew run -- args="file1.yml file2.yml -f plain"
+./gradlew run --args="file1.yml file2.yml -f plain"
 
 # JSON-формат
-./gradlew run -- args="file1.json file2.json -f json"
+./gradlew run --args="file1.json file2.json -f json"
+```
 
 ## Asciinema
 https://asciinema.org/a/5wn4O6opOqKd6bLX - JSON parse

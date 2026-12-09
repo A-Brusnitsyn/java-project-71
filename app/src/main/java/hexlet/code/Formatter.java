@@ -10,7 +10,7 @@ public class Formatter {
   private static final Plain PLAIN = new Plain();
   private static final Json JSON = new Json();
 
-  public static String format(Diff diff, String formatName) {
+  public static String format(Diff diff, String formatName) throws Exception {
     if (formatName == null) {
       throw new IllegalArgumentException("Unsupported format: null");
     }

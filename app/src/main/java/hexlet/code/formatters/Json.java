@@ -1,6 +1,5 @@
 package hexlet.code.formatters;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.util.DefaultIndenter;
 import com.fasterxml.jackson.core.util.DefaultPrettyPrinter;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -12,7 +11,7 @@ public class Json {
   private static final DefaultPrettyPrinter PRETTY_PRINTER =
       new DefaultPrettyPrinter().withObjectIndenter(new DefaultIndenter("  ", "\n"));
 
-  public String format(Diff diff) {
+  public String format(Diff diff) throws Exception {
     List<Map<String, Object>> result = new ArrayList<>();
 
     for (String key : diff.getKeys()) {
@@ -41,11 +40,6 @@ public class Json {
 
       result.add(item);
     }
-
-    try {
-      return MAPPER.writerWithDefaultPrettyPrinter().writeValueAsString(result);
-    } catch (JsonProcessingException e) {
-      throw new RuntimeException("Failed to serialize diff to JSON", e);
-    }
+    return MAPPER.writerWithDefaultPrettyPrinter().writeValueAsString(result);
   }
 }

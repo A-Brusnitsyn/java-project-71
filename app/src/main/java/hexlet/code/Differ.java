@@ -1,6 +1,5 @@
 package hexlet.code;
 
-import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Map;
@@ -8,12 +7,12 @@ import java.util.Map;
 public class Differ {
   private static final String DEFAULT_FORMAT = "stylish";
 
-  public static String generate(String filepath1, String filepath2) throws IOException {
+  public static String generate(String filepath1, String filepath2) throws Exception {
     return generate(filepath1, filepath2, DEFAULT_FORMAT);
   }
 
   public static String generate(String filepath1, String filepath2, String format)
-      throws IOException {
+      throws Exception {
     Path path1 = Path.of(filepath1);
     Path path2 = Path.of(filepath2);
     String dataFormat1 = getFormat(path1);

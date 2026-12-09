@@ -1,13 +1,16 @@
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import hexlet.code.Differ;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.Objects;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 public class DifferTest {
 
@@ -28,65 +31,50 @@ public class DifferTest {
     }
   }
 
-  @Test
-  void testStylishJson() throws Exception {
-    String actual = Differ.generate(pathTo("file1.json"), pathTo("file2.json"), "stylish");
-    assertEquals(expected("stylish.txt"), actual);
+  @ParameterizedTest(name = "{0} и {1} -> формат={2} (ожидается {3})")
+  @MethodSource("diffCasesWithFormat")
+  void testGenerateWithFormat(
+      String firstFile, String secondFile, String format, String expectedFile) throws Exception {
+    String actual = hexlet.code.Differ.generate(pathTo(firstFile), pathTo(secondFile), format);
+    assertEquals(expected(expectedFile), actual);
   }
 
-  @Test
-  void testStylishYaml() throws Exception {
-    String actual = Differ.generate(pathTo("file1.yml"), pathTo("file2.yml"), "stylish");
-    assertEquals(expected("stylish.txt"), actual);
+  static Stream<Arguments> diffCasesWithFormat() {
+    return Stream.of(
+        Arguments.of("file1.json", "file2.json", "stylish", "stylish.txt"),
+        Arguments.of("file1.yml", "file2.yml", "stylish", "stylish.txt"),
+        Arguments.of("file1.json", "file2.json", "plain", "plain.txt"),
+        Arguments.of("file1.yml", "file2.yml", "plain", "plain.txt"),
+        Arguments.of("file1.json", "file2.json", "json", "json.txt"),
+        Arguments.of("file1.yml", "file2.yml", "json", "json.txt"));
   }
 
-  @Test
-  void testPlainJson() throws Exception {
-    String actual = Differ.generate(pathTo("file1.json"), pathTo("file2.json"), "plain");
-    assertEquals(expected("plain.txt"), actual);
+  @ParameterizedTest(name = "формат по умолчанию для {0} и {1}")
+  @MethodSource("defaultFormatCases")
+  void testGenerateDefaultFormat(String firstFile, String secondFile, String expectedFile)
+      throws Exception {
+    String actual = hexlet.code.Differ.generate(pathTo(firstFile), pathTo(secondFile));
+    assertEquals(expected(expectedFile), actual);
   }
 
-  @Test
-  void testPlainYaml() throws Exception {
-    String actual = Differ.generate(pathTo("file1.yml"), pathTo("file2.yml"), "plain");
-    assertEquals(expected("plain.txt"), actual);
-  }
-
-  @Test
-  void testJsonJson() throws Exception {
-    String actual = Differ.generate(pathTo("file1.json"), pathTo("file2.json"), "json");
-    assertEquals(expected("json.txt"), actual);
-  }
-
-  @Test
-  void testJsonYaml() throws Exception {
-    String actual = Differ.generate(pathTo("file1.yml"), pathTo("file2.yml"), "json");
-    assertEquals(expected("json.txt"), actual);
-  }
-
-  @Test
-  void testDefaultFormatJson() throws Exception {
-    String actual = Differ.generate(pathTo("file1.json"), pathTo("file2.json"));
-    assertEquals(expected("stylish.txt"), actual);
-  }
-
-  @Test
-  void testDefaultFormatYaml() throws Exception {
-    String actual = Differ.generate(pathTo("file1.yml"), pathTo("file2.yml"));
-    assertEquals(expected("stylish.txt"), actual);
+  static Stream<Arguments> defaultFormatCases() {
+    return Stream.of(
+        Arguments.of("file1.json", "file2.json", "stylish.txt"),
+        Arguments.of("file1.yml", "file2.yml", "stylish.txt"));
   }
 
   @Test
   void testUnknownFormat() throws Exception {
     String first = pathTo("file1.json");
     String second = pathTo("file2.json");
-    assertThrows(IllegalArgumentException.class, () -> Differ.generate(first, second, "xml"));
+    assertThrows(
+        IllegalArgumentException.class, () -> hexlet.code.Differ.generate(first, second, "xml"));
   }
 
   @Test
   void testMissingFile() throws Exception {
     String first = pathTo("file1.json");
     String missing = Path.of(first).resolveSibling("missing.json").toString();
-    assertThrows(IOException.class, () -> Differ.generate(first, missing));
+    assertThrows(IOException.class, () -> hexlet.code.Differ.generate(first, missing));
   }
 }
